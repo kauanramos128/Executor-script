@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b19"><title>KAUAN EXECUTOR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100b19;color:#f5edff;font:16px system-ui}header{padding:24px 18px;background:linear-gradient(130deg,#241338,#100b19);border-bottom:1px solid #59377c}h1{margin:0;color:#d3a7ff;font-size:25px;letter-spacing:1px}.sub{color:#b99bd4;font-size:12px;margin-top:5px}.wrap{padding:16px;max-width:760px;margin:auto}.search,textarea{width:100%;background:#1b1426;color:white;border:1px solid #4c3265;border-radius:12px;padding:13px;font:inherit}.section{color:#d3a7ff;font-weight:700;margin:20px 0 10px}.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game,.panel{background:#211832;border:1px solid #49305f;border-radius:14px;padding:14px}.game{cursor:pointer;text-align:left;color:#fff;font-weight:650}.game small{display:block;color:#bca8d0;font-weight:400;margin-top:5px}.game.active{border-color:#bd83ff;background:#302044}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}button{border:0;border-radius:10px;padding:11px 14px;background:#8b48cb;color:white;font-weight:700;cursor:pointer}.secondary{background:#39294b;border:1px solid #62457c}.script{background:#130e1d;border:1px solid #4b3560;border-radius:10px;padding:12px;margin:10px 0}.script pre{white-space:pre-wrap;color:#d9c3ff;margin:8px 0;font-size:13px}.muted{color:#bca8d0;font-size:13px}.hide{display:none}footer{text-align:center;color:#8f7aa5;font-size:12px;padding:25px}
+</style></head><body>
+<header><h1>KAUAN EXECUTOR 💜</h1><div class="sub">PURPLE EDITION • BIBLIOTECA LUau</div></header>
+<main class="wrap">
+<input id="search" class="search" placeholder="Pesquisar jogo..." oninput="filterGames()">
+<div class="section">🎮 BIBLIOTECA DE JOGOS</div><div class="games" id="games"></div>
+<div class="section" id="listTitle">📜 Selecione um jogo</div><div id="scripts" class="panel"><div class="muted">Escolha um jogo para ver exemplos de scripts educativos para experiências próprias.</div></div>
+<div class="section">⌨️ EDITOR LUau</div><div class="panel"><textarea id="editor" rows="5" spellcheck="false">-- Seu script para uma experiência própria
+print("Olá, Roblox!")</textarea><div class="row"><button onclick="copyEditor()">COPIAR CÓDIGO</button><button class="secondary" onclick="clearEditor()">LIMPAR</button></div><p class="muted" id="status">O editor permite copiar código. Ele não injeta nem executa scripts dentro de jogos.</p></div>
+<div class="row"><button style="width:100%" onclick="openRoblox()">ABRIR ROBLOX</button></div>
+</main><footer>KAUAN EXECUTOR • Ferramenta educativa para Luau e projetos próprios.</footer>
+<script>
+const data={
+"Blox Fruits":[["Mensagem de teste",'print("Olá, Blox Fruits!")'],["Aviso na saída",'print("Teste local de script")']],
+"Brookhaven":[["Mensagem de boas-vindas",'print("Bem-vindo ao meu projeto!")']],
+"Murder Mystery 2":[["Depuração",'print("MM2: teste de depuração")']],
+"Blade Ball":[["Teste básico",'local mensagem = "Olá, Blade Ball!"\nprint(mensagem)']],
+"Doors":[["Mensagem de teste",'print("Doors: teste de projeto")']],
+"Adopt Me":[["Mensagem de boas-vindas",'print("Olá, Adopt Me!")']],
+"Pet Simulator 99":[["Teste básico",'print("Pet Simulator: teste")']],
+"Tower of Hell":[["Depuração",'print("Tower: teste de depuração")']]
+};
+let selected="";
+function renderGames(){const q=document.getElementById('search').value.toLowerCase();const el=document.getElementById('games');el.innerHTML="";Object.keys(data).filter(n=>n.toLowerCase().includes(q)).forEach(n=>{const b=document.createElement('button');b.className='game '+(selected===n?'active':'');b.innerHTML=n+'<small>Ver biblioteca</small>';b.onclick=()=>selectGame(n);el.appendChild(b)})}
+function selectGame(n){selected=n;document.getElementById('listTitle').textContent='📜 '+n;const el=document.getElementById('scripts');el.innerHTML='';data[n].forEach(([title,code])=>{const d=document.createElement('div');d.className='script';const h=document.createElement('b');h.textContent=title;const pre=document.createElement('pre');pre.textContent=code;const row=document.createElement('div');row.className='row';const c=document.createElement('button');c.textContent='COPIAR';c.onclick=()=>copyText(code);row.appendChild(c);d.append(h,pre,row);el.appendChild(d)});renderGames()}
+function filterGames(){renderGames()}
+function copyText(t){const fallback=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();status('Código copiado!')};if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>status('Código copiado!')).catch(fallback)}else fallback()}
+function copyEditor(){copyText(document.getElementById('editor').value)}
+function clearEditor(){document.getElementById('editor').value='';status('Editor limpo.')}
+function status(t){document.getElementById('status').textContent=t}
+function openRoblox(){location.href='https://www.roblox.com/mobile'}
+renderGames();
+</script></body></html>
